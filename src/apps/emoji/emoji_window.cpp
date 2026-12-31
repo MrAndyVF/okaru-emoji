@@ -60,9 +60,9 @@ namespace okaru::emoji {
 
     void paintTile(Flex& tile, bool selected, bool hovered) {
       if (selected) {
-        tile.setFill(colorSpecFromRole(ColorRole::Primary));
+        tile.setFill(colorSpecFromRole(ColorRole::PrimaryContainer));
       } else if (hovered) {
-        tile.setFill(colorSpecFromRole(ColorRole::Hover));
+        tile.setFill(colorSpecFromRole(ColorRole::SurfaceContainerHighest));
       } else {
         tile.clearFill();
       }
@@ -118,7 +118,7 @@ namespace okaru::emoji {
       tile.setVisible(true);
       paintTile(flex, selected, hovered);
       label->setFontSize(m_fontSize);
-      label->setColor(colorSpecFromRole(selected ? ColorRole::OnPrimary : ColorRole::OnSurface));
+      label->setColor(colorSpecFromRole(selected ? ColorRole::OnPrimaryContainer : ColorRole::OnSurface));
       label->setText(textAt(index));
     }
 
@@ -333,14 +333,17 @@ namespace okaru::emoji {
         m_app.focus(m_search->inputArea());
       }
     });
-    m_app.setOnClose([this] { m_gifAdapter->reset(); });
+    // La escena se destruye justo después: la rejilla se suelta aquí y no en el destructor, que llega tarde.
+    m_app.setOnClose([this] {
+      m_gifAdapter->reset();
+      if (m_grid != nullptr) {
+        m_grid->setAdapter(nullptr);
+        m_grid = nullptr;
+      }
+    });
   }
 
-  EmojiWindow::~EmojiWindow() {
-    if (m_grid != nullptr) {
-      m_grid->setAdapter(nullptr);
-    }
-  }
+  EmojiWindow::~EmojiWindow() = default;
 
   void EmojiWindow::requestFrame() {
     if (m_grid != nullptr) {

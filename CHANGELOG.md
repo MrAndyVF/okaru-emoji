@@ -2,6 +2,24 @@
 
 Each version has an English and a Spanish section. / Cada versión tiene una sección en inglés y otra en español.
 
+## [1.0.2] - 2026-12-31
+
+### English
+
+#### Changes
+- The chosen emoji uses the soft accent tone, like selections in the rest of OKARU.
+
+#### Fixes
+- Closing the picker no longer ends in a crash (it left a core dump behind).
+
+### Español
+
+#### Cambios
+- El emoji elegido usa el tono suave del acento, como las selecciones del resto de OKARU.
+
+#### Correcciones
+- Cerrar el selector ya no termina en un fallo (dejaba un volcado de memoria).
+
 ## [1.0.1] - 2026-11-25
 
 ### English
